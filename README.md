@@ -1,8 +1,8 @@
 # nobench
 
-This is not a benchmark. It is seven bugs I had.
+Seven bugs I had, as a benchmark. It covers one project and says little about which model is best in general. I use it to choose for my own code.
 
-They come from [NoLlama](https://github.com/aweussom/NoLlama), my server for running models on Intel hardware. Each task gives a model the code as it was right before the bug was fixed, and a description of the problem. A test the model is not shown decides whether it worked. I use them to see what a model does in [nopilot](https://github.com/aweussom/nopilot), my own harness with one tool, next to what the same model does in a full one.
+The bugs come from [NoLlama](https://github.com/aweussom/NoLlama), my server for running models on Intel hardware. Each task gives a model the code as it was right before the bug was fixed, and a description of the problem. A test the model is not shown decides whether it worked. I use them to see what a model does in [nopilot](https://github.com/aweussom/nopilot), my own harness with one tool, next to what the same model does in a full one.
 
 ## The tasks
 
