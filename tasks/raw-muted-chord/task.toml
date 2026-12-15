@@ -1,0 +1,33 @@
+schema_version = "1.1"
+artifacts = []
+
+[task]
+name = "style-engine/raw-muted-chord"
+description = "A held note is played again on a chord its channel must not play on. From a review by ChatGPT Astra 5.3, 2026-12-14."
+keywords = ["python", "debugging", "midi"]
+
+[metadata]
+difficulty = "medium"
+category = "debugging"
+tags = ["python", "real-issue"]
+
+[verifier]
+timeout_sec = 300.0
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 900.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0
+allow_internet = true
+mcp_servers = []
+
+[verifier.env]
+
+[environment.env]
+
+[solution.env]

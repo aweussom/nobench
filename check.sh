@@ -6,8 +6,9 @@ work=$(mktemp -d); bad=0
 for dir in "$HERE"/tasks/*/; do
   task=$(basename "$dir")
   commit=$(grep -o 'checkout [0-9a-f]*' "$dir/environment/Dockerfile" | cut -d' ' -f2)
+  repo=$(grep -o 'git clone [^ ]*' "$dir/environment/Dockerfile" | sed 's#.*/##; s#\.git$##')
   mkdir -p "$work/$task/app"
-  git -C "$DATA/NoLlama" archive "$commit" | tar -x -C "$work/$task/app"
+  git -C "$DATA/$repo" archive "$commit" | tar -x -C "$work/$task/app"
   before=$("$HERE/grade.sh" "$task" "$work/$task/app")
   sed "s#^cd /app#cd $work/$task/app#" "$dir/solution/solve.sh" | bash > "$work/$task/solve.out" 2>&1
   after=$("$HERE/grade.sh" "$task" "$work/$task/app")

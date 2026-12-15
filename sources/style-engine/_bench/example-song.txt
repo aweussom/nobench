@@ -1,0 +1,12 @@
+# A song by its parts; the engine picks variations, fills, intro and ending.
+# Parts: Intro, Verse/Vers, Pre-chorus, Chorus/Refreng, Bridge/Bro, Outro; any other name is a
+# custom part (Main A). A style section name ("Main D", "Ending B") or [fill=none|AA..DD|break]
+# overrides the choice.
+Intro: C | | G | G7
+Vers: C | Am | F | G | C | Am | F G7 | C
+Refreng: F | G | Em | Am | Dm7 | G | C | C
+Vers 2: C | Am | F | G | C | Am | F G7 | C
+Refreng: F | G | Em | Am | Dm7 | G | C | C
+Bro: Am | Em | F | G7
+Refreng: F | G | Em | Am | Dm7 | G | C | C
+Outro: C

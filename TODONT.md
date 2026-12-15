@@ -17,3 +17,7 @@ What was tried and did not work, or is not worth doing.
 ## Keeping NoLlama and its Python environment inside this repository
 
 **Verdict: no.** The interpreter's path is in the prompt, and it would point the model at the folder with the hidden tests.
+
+## Trusting OpenCode's exit to tell quota from a wrong answer
+
+**Verdict: no.** When the free quota ended (2026-12-15), OpenCode 1.18.30 kept trying in silence until the time limit, with no error in its output. The attempt was first recorded as the model's failure. `run-opencode.sh` now reads OpenCode's log, and that row's `exception` was set by hand before it was published.

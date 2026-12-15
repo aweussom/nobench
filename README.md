@@ -1,8 +1,8 @@
 # nobench
 
-Seven bugs I had, as a benchmark. It covers one project and says little about which model is best in general. I use it to choose for my own code.
+Eight bugs I had, as a benchmark. It covers two projects of mine and says little about which model is best in general. I use it to choose for my own code.
 
-The bugs come from [NoLlama](https://github.com/aweussom/NoLlama), my server for running models on Intel hardware. Each task gives a model the code as it was right before the bug was fixed, and a description of the problem. A test the model is not shown decides whether it worked. I use them to see what a model does in [nopilot](https://github.com/aweussom/nopilot), my own harness with one tool, next to what the same model does in a full one.
+Four of the bugs come from [NoLlama](https://github.com/aweussom/NoLlama), my server for running models on Intel hardware. The other four come from a private project, a Python engine that plays arranger-keyboard styles; the part that is needed is in `sources/style-engine`. Each task gives a model the code as it was right before the bug was fixed, and a description of the problem. A test the model is not shown decides whether it worked. I use them to see what a model does in [nopilot](https://github.com/aweussom/nopilot), my own harness with one tool, next to what the same model does in a full one.
 
 ## The tasks
 
@@ -18,9 +18,19 @@ The bugs come from [NoLlama](https://github.com/aweussom/NoLlama), my server for
 
 So it is four bugs, three of them asked about in two ways. No model or Intel device is needed; the tests use fakes.
 
+The style engine tasks, added 2026-12-15:
+
+| Task | What is wrong | What the model is told |
+|---|---|---|
+| `raw-sharp-chords` | `#` in F#m7 is read as the start of a comment | what is heard, and how comments should work |
+| `raw-muted-chord` | A held note goes on sounding on a chord it should be silent on | what is heard |
+| `raw-long-ending` | An unknown section name is swallowed by the section before it | what is seen, and what should come out |
+| `raw-green-check` | A check that compares two engines never fails | what happened, and when it must fail |
+| `review-four-faults` | All four at once | that there are four, of which kind, and not where |
+
 ## Try it
 
-Linux or WSL, Python 3.12. The first command fetches NoLlama and the Python packages its tests need, OpenVINO among them.
+Linux or WSL, Python 3.12. The first command fetches NoLlama and the Python packages its tests need, OpenVINO among them, and unpacks the style engine.
 
 ```bash
 ./setup.sh
@@ -29,13 +39,16 @@ Linux or WSL, Python 3.12. The first command fetches NoLlama and the Python pack
 # one attempt at every task, through a local Ollama signed in to ollama.com
 NOPILOT_PROFILE=ollama NOPILOT_MODEL=deepseek-v4.1-flash:1214-cloud NOPILOT_EFFORT=high ./run-nopilot.sh mine.jsonl 1
 MODEL=deepseek-v4.1-flash:1214-cloud ./run-claude-code.sh mine.jsonl 1
+
+# OpenCode, with a model that needs no login
+MODEL=opencode/deepseek-v4.1-flash-free VARIANT=high ./run-opencode.sh mine.jsonl 1
 ```
 
 Add task names at the end to run only those. **There is no sandbox.** The model runs commands as you, in `~/nobench-runs`. The tasks also have Dockerfiles and `task.toml` files in [Harbor](https://github.com/harbor-framework/harbor)'s layout.
 
 ## What came out of it
 
-DeepSeek V4.1 Flash (Ollama tag `1214-cloud`), five attempts per task, same machine, prompt, time limit and tests, 2026-12-15:
+DeepSeek V4.1 Flash (Ollama tag `1214-cloud`), five attempts per task, same machine, prompt, time limit and tests, 2026-12-15. The seven NoLlama tasks:
 
 | | nopilot | Claude Code 2.1.347 |
 |---|---|---|
@@ -45,17 +58,34 @@ DeepSeek V4.1 Flash (Ollama tag `1214-cloud`), five attempts per task, same mach
 | Model turns | 573 | 667 |
 | Tokens read, cached included | 22.1M | 38.1M |
 
+The five style engine tasks, run the same evening before they were published:
+
+| | nopilot | Claude Code 2.1.347 |
+|---|---|---|
+| The four with one bug each | 20 of 20 | 20 of 20 |
+| Time, those four | 13 min | 10 min |
+| `review-four-faults` | 0 of 5 | 0 of 5, two of them out of time |
+| Time, that one | 50 min | 79 min |
+| Bugs fully fixed in it, per attempt | 0, 2, 1, 1, 1 | 0, 0, 2, 1, 1 |
+
+Told what is wrong, the model fixes it in about half a minute. Told only that something is wrong, it thinks for seven to sixteen minutes and fixes two of four at best.
+
+- **Claude Opus 5.5** got one try at each in Claude Code, through agents started from a session, not through a runner here. It passed the four, and fixed three of four in `review-four-faults`. One try says little, and it is not in `RESULTS.md`.
+- **The free DeepSeek V4.1 Flash in OpenCode** passed 19 of 19 on the four. Then the free quota ended, in the middle of the next attempt, so `review-four-faults` is not measured. OpenCode dates that model 2026-10-17, so it may not be the same version as `1214`.
+
 Everything else is in [RESULTS.md](RESULTS.md).
 
 ## How to read the results
 
-- **The tasks are easy for a good model.** When both sides pass everything, a small difference between them does not show. These figures do not say that the harness is irrelevant on harder work.
+- **Most of the tasks are easy for a good model.** When both sides pass everything, a small difference between them does not show. These figures do not say that the harness is irrelevant on harder work.
+- **`review-four-faults` may ask too much.** No attempt, Opus included, found the swallowed section. Its name came from real style files, which are not here, so the model has to see that any unknown name would be swallowed. And the check must also fail when an engine reports failure but leaves a file, which the task text does not say; most DeepSeek attempts fixed only the plainer half. The count of bugs fixed says more than pass or fail.
+- **Times are by the wall clock, and the time limit is not.** In WSL on this machine the two differ: a limit of 900 s is recorded as about 967. It is the same for every harness.
 - **The rounds measured a harness while it was being built.** Two rounds differ in nopilot's version as well as the model. `tommy-*` files are nopilot under its first name.
 - **Round to round, weak models vary a lot.** Muse Glimmer 30B passed three to five of seven on the same graphics card.
 - **GPT-6 Luna in OpenCode** is the `harbor-*-openai-luna` and `native-*` files together: 42 of 42 after four attempts that ran out of time were run again. Counted as first tries it is 38 of 42.
 - **`...-hung`** is a round lost to a server that stopped answering. It is kept, and says nothing about the model.
-- **Most of the early rounds used older scripts** than the two here, with the same prompt and tests. The Copilot CLI, Codex and OpenCode runners are not included.
-- **The answers are public.** The fixes and their tests are in NoLlama's history, so a model may have seen them, and one with web access can look them up.
+- **Most of the early rounds used older scripts** than the two here, with the same prompt and tests. The Copilot CLI and Codex runners are not included, nor the one used for OpenCode before 2026-12-15.
+- **The answers are public.** The fixes and their tests are here and in NoLlama's history, so a model may have seen them, and one with web access can look them up.
 
 ## When the test was wrong
 

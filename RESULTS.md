@@ -6,6 +6,7 @@ attempts in `results/corrections.jsonl`, where the test was wrong. What the file
 | File | Seat | Attempts | Tasks | As graded | Corrected | Ended early | Minutes | Steps | Tokens in |
 |---|---|---|---|---|---|---|---|---|---|
 | `claude-code-nl19-deepseek-v4.1-flash` | claude-code-deepseek-v4.1-flash:1214-cloud | 35 | 7 | 34 | 35 | 0 | 45 | 667 | 38.1M |
+| `claude-code-nl22-deepseek-v4.1-flash` | claude-code-deepseek-v4.1-flash:1214-cloud | 25 | 5 | 20 | 20 | 0 | 89 | 315 | 21.5M |
 | `codex-nl1-gpt-6-luna` | codex-gpt-6-luna | 42 | 7 | 37 | 37 | 0 | 83 |  |  |
 | `harbor-nl1-copilot-haiku` | copilot-claude-haiku-5.5 | 42 | 7 | 39 | 39 | 0 | 61 |  |  |
 | `harbor-nl1-copilot-opus` | copilot-claude-opus-5.5, copilot-opus-5.5 | 42 | 7 | 42 | 42 | 0 | 75 |  |  |
@@ -31,11 +32,13 @@ attempts in `results/corrections.jsonl`, where the test was wrong. What the file
 | `nopilot-nl16r-muse-glimmer-b60-sampled` | nopilot-Muse-Glimmer-30B@GPU | 15 | 3 | 4 | 4 | 0 | 532 | 1501 | 76.6M |
 | `nopilot-nl18-deepseek-v4.1-flash` | nopilot-deepseek-v4.1-flash:1214-cloud | 35 | 7 | 35 | 35 | 0 | 44 | 573 | 22.1M |
 | `nopilot-nl20-ergo` | nopilot-ergo:cloud | 7 | 7 | 7 | 7 | 0 | 23 | 252 | 17.5M |
+| `nopilot-nl21-deepseek-v4.1-flash` | nopilot-deepseek-v4.1-flash:1214-cloud | 25 | 5 | 20 | 20 | 0 | 63 | 374 | 21.5M |
 | `nopilot-nl8-claude-haiku-5-5` | nopilot-anthropic/claude-haiku-5.5 | 7 | 7 | 7 | 7 | 0 | 9 | 99 | 2.2M |
 | `nopilot-nl8-gpt-6-luna` | nopilot-gpt-6-luna | 7 | 7 | 7 | 7 | 0 | 8 | 115 | 2.5M |
 | `nopilot-nl9-claude-opus-5.5` | nopilot-claude-opus-5.5 | 7 | 7 | 7 | 7 | 0 | 11 | 87 | 1.4M |
 | `nopilot-nl9-glm-5.3-flash` | nopilot-glm-5.3-flash | 14 | 7 | 10 | 10 | 0 | 119 | 1088 | 58.2M |
 | `nopilot-nl9-gpt-6.2-sol` | nopilot-gpt-6.2-sol | 7 | 7 | 6 | 6 | 0 | 7 | 83 | 1.5M |
+| `opencode-nl23-deepseek-v4.1-flash-free` | opencode-opencode/deepseek-v4.1-flash-free | 21 | 5 | 19 | 19 | 2 | 52 | 199 | 5.3M |
 | `tommy-nl1-gpt-6-luna` | tommy-gpt-6-luna | 18 | 1 | 15 | 15 | 0 | 28 | 389 | 10.6M |
 | `tommy-nl2-gpt-6-luna` | tommy-gpt-6-luna | 42 | 7 | 40 | 40 | 0 | 53 | 786 | 17.3M |
 | `tommy-nl3-claude-haiku-5-5` | tommy-anthropic/claude-haiku-5.5 | 42 | 7 | 40 | 41 | 0 | 37 | 485 | 8.9M |

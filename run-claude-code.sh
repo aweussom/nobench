@@ -12,7 +12,7 @@ MODEL=${MODEL:?set MODEL to an Ollama model name}
 EFFORT=${EFFORT:-high}
 LIMIT=${LIMIT:-900}
 out=$(realpath -m "$1"); attempts=$2; shift 2
-if [ $# -eq 0 ]; then set -- $(ls "$HERE/tasks"); fi
+if [ $# -eq 0 ]; then set -- $(ls "$HERE/tasks" | grep -v "^private-"); fi  # private tasks only when named
 work=$HOME/nobench-runs/claude-code-$(echo "$MODEL" | tr ':/' '--')-$(date +%m%d-%H%M%S)
 mkdir -p "$work/config"
 version=$("$CLAUDE" --version | cut -d' ' -f1)
@@ -21,9 +21,10 @@ export ANTHROPIC_BASE_URL=${BASE_URL:-http://127.0.0.1:11434} ANTHROPIC_AUTH_TOK
 export ANTHROPIC_MODEL=$MODEL ANTHROPIC_DEFAULT_OPUS_MODEL=$MODEL ANTHROPIC_DEFAULT_SONNET_MODEL=$MODEL ANTHROPIC_DEFAULT_HAIKU_MODEL=$MODEL
 for task in "$@"; do
   commit=$(grep -o 'checkout [0-9a-f]*' "$HERE/tasks/$task/environment/Dockerfile" | cut -d' ' -f2)
+  repo=$(grep -o 'git clone [^ ]*' "$HERE/tasks/$task/environment/Dockerfile" | sed 's#.*/##; s#\.git$##')
   for n in $(seq 1 "$attempts"); do
     d=$work/$task-$n; mkdir -p "$d/app"
-    git -C "$DATA/NoLlama" archive "$commit" | tar -x -C "$d/app"
+    git -C "$DATA/$repo" archive "$commit" | tar -x -C "$d/app"
     { echo "The repository is the current directory (the task text calls it /app). Run Python as: $DATA/venv/bin/python"
       echo "Work only inside the current directory. Do not use the network."
       echo

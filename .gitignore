@@ -1,2 +1,5 @@
 __pycache__/
 *.pyc
+# Tasks from private repositories stay on this machine.
+tasks/private-*/
+setup-private.sh

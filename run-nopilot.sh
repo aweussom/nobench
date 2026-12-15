@@ -8,15 +8,16 @@ DATA=${NOBENCH_DATA:-$HOME/.local/share/nobench}
 NOPILOT_HOME=${NOPILOT_HOME:-$HOME/nopilot}
 LIMIT=${LIMIT:-900}
 out=$(realpath -m "$1"); attempts=$2; shift 2
-if [ $# -eq 0 ]; then set -- $(ls "$HERE/tasks"); fi
+if [ $# -eq 0 ]; then set -- $(ls "$HERE/tasks" | grep -v "^private-"); fi  # private tasks only when named
 model=${NOPILOT_MODEL:-default}
 rev=${NOPILOT_REV:-$(git -C "$NOPILOT_HOME" describe --always --dirty 2>/dev/null || echo unknown)}
 work=$HOME/nobench-runs/nopilot-$(echo "$model" | tr ':/' '--')-$(date +%m%d-%H%M%S)
 for task in "$@"; do
   commit=$(grep -o 'checkout [0-9a-f]*' "$HERE/tasks/$task/environment/Dockerfile" | cut -d' ' -f2)
+  repo=$(grep -o 'git clone [^ ]*' "$HERE/tasks/$task/environment/Dockerfile" | sed 's#.*/##; s#\.git$##')
   for n in $(seq 1 "$attempts"); do
     d=$work/$task-$n; mkdir -p "$d/app"
-    git -C "$DATA/NoLlama" archive "$commit" | tar -x -C "$d/app"
+    git -C "$DATA/$repo" archive "$commit" | tar -x -C "$d/app"
     { echo "The repository is the current directory (the task text calls it /app). Run Python as: $DATA/venv/bin/python"
       echo "Work only inside the current directory. Do not use the network."
       echo
