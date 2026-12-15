@@ -1,0 +1,2 @@
+{"seat": "openai-luna", "native": "wsl", "task": "nollama/raw-client-gone-loop", "trial": "raw-client-gone-loop-1", "reward": 1.0, "agent_s": 125, "opencode_exit": 0, "tool_calls": 56}
+{"seat": "openai-luna", "native": "wsl", "task": "nollama/raw-client-gone-loop", "trial": "raw-client-gone-loop-2", "reward": 1.0, "agent_s": 223, "opencode_exit": 0, "tool_calls": 45}
