@@ -1,0 +1,10 @@
+{"file": "nopilot-nl21-deepseek-v4.1-flash.jsonl", "trial": "review-four-faults-1", "parts": {"fixed": 0, "of": 4, "sharps": "no", "muted": "no", "break": "no", "parity": "partly", "broke": []}}
+{"file": "nopilot-nl21-deepseek-v4.1-flash.jsonl", "trial": "review-four-faults-2", "parts": {"fixed": 2, "of": 4, "sharps": "fixed", "muted": "fixed", "break": "no", "parity": "partly", "broke": []}}
+{"file": "nopilot-nl21-deepseek-v4.1-flash.jsonl", "trial": "review-four-faults-3", "parts": {"fixed": 1, "of": 4, "sharps": "no", "muted": "fixed", "break": "no", "parity": "partly", "broke": []}}
+{"file": "nopilot-nl21-deepseek-v4.1-flash.jsonl", "trial": "review-four-faults-4", "parts": {"fixed": 1, "of": 4, "sharps": "fixed", "muted": "no", "break": "no", "parity": "partly", "broke": []}}
+{"file": "nopilot-nl21-deepseek-v4.1-flash.jsonl", "trial": "review-four-faults-5", "parts": {"fixed": 1, "of": 4, "sharps": "fixed", "muted": "no", "break": "no", "parity": "partly", "broke": []}}
+{"file": "claude-code-nl22-deepseek-v4.1-flash.jsonl", "trial": "review-four-faults-1", "parts": {"fixed": 0, "of": 4, "sharps": "no", "muted": "no", "break": "no", "parity": "no", "broke": []}}
+{"file": "claude-code-nl22-deepseek-v4.1-flash.jsonl", "trial": "review-four-faults-2", "parts": {"fixed": 0, "of": 4, "sharps": "no", "muted": "no", "break": "no", "parity": "no", "broke": []}}
+{"file": "claude-code-nl22-deepseek-v4.1-flash.jsonl", "trial": "review-four-faults-3", "parts": {"fixed": 2, "of": 4, "sharps": "fixed", "muted": "fixed", "break": "no", "parity": "partly", "broke": []}}
+{"file": "claude-code-nl22-deepseek-v4.1-flash.jsonl", "trial": "review-four-faults-4", "parts": {"fixed": 1, "of": 4, "sharps": "no", "muted": "fixed", "break": "no", "parity": "partly", "broke": []}}
+{"file": "claude-code-nl22-deepseek-v4.1-flash.jsonl", "trial": "review-four-faults-5", "parts": {"fixed": 1, "of": 4, "sharps": "fixed", "muted": "no", "break": "no", "parity": "partly", "broke": []}}

@@ -34,7 +34,8 @@ for task in "$@"; do
     exc=null
     if grep -E '^nopilot: (the endpoint answered|no answer from|the endpoint sent no)' "$d/nopilot.out" | grep -qv ', waiting [0-9]* s$'; then exc='"endpoint"'; fi
     reward=$("$HERE/grade.sh" "$task" "$d/app")
-    echo "{\"seat\": \"nopilot-$model\", \"version\": \"$rev\", \"effort\": \"${NOPILOT_EFFORT:-default}\", \"limit_s\": $LIMIT, \"task\": \"$task\", \"trial\": \"$task-$n\", \"reward\": $reward.0, \"exception\": $exc, \"agent_s\": $secs, \"exit\": $code, \"steps\": $steps, \"tokens_in\": ${tin:-0}, \"tokens_out\": ${tout:-0}, \"started_at\": \"$(date -u -d @$start +%Y-%m-%dT%H:%M:%SZ)\"}" >> "$out"
+    parts=$(grep '^PARTS ' "$d/grade.out" | tail -n 1 | cut -c7-)  # how many of the bugs, for a task with several
+    echo "{\"seat\": \"nopilot-$model\", \"version\": \"$rev\", \"effort\": \"${NOPILOT_EFFORT:-default}\", \"limit_s\": $LIMIT, \"task\": \"$task\", \"trial\": \"$task-$n\", \"reward\": $reward.0, \"parts\": ${parts:-null}, \"exception\": $exc, \"agent_s\": $secs, \"exit\": $code, \"steps\": $steps, \"tokens_in\": ${tin:-0}, \"tokens_out\": ${tout:-0}, \"started_at\": \"$(date -u -d @$start +%Y-%m-%dT%H:%M:%SZ)\"}" >> "$out"
     echo "$(date +%T) $task-$n reward=$reward seconds=$secs steps=$steps in=${tin:-0} out=${tout:-0}"
     if [ "$exc" != null ]; then echo "the endpoint ended $task-$n, stopping"; exit 3; fi
   done

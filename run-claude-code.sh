@@ -35,8 +35,9 @@ for task in "$@"; do
         < ../prompt.md > ../claude.jsonl 2> ../claude.err); code=$?
     secs=$(( $(date +%s) - start ))
     reward=$("$HERE/grade.sh" "$task" "$d/app")
+    parts=$(grep '^PARTS ' "$d/grade.out" | tail -n 1 | cut -c7-)  # how many of the bugs, for a task with several
     python3 "$HERE/claude_row.py" "$d/claude.jsonl" seat="claude-code-$MODEL" version="$version" effort="$EFFORT" \
-      limit_s:="$LIMIT" task="$task" trial="$task-$n" reward:="$reward.0" agent_s:="$secs" exit:="$code" \
+      limit_s:="$LIMIT" task="$task" trial="$task-$n" reward:="$reward.0" parts:="${parts:-null}" agent_s:="$secs" exit:="$code" \
       started_at="$(date -u -d @$start +%Y-%m-%dT%H:%M:%SZ)" >> "$out"
     echo "$(date +%T) $task-$n reward=$reward seconds=$secs $(tail -n 1 "$out" | grep -o '"steps": [0-9]*')"
     if tail -n 1 "$out" | grep -q '"exception": "endpoint"'; then echo "the endpoint ended $task-$n, stopping"; exit 3; fi

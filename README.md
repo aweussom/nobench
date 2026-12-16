@@ -41,10 +41,10 @@ NOPILOT_PROFILE=ollama NOPILOT_MODEL=deepseek-v4.1-flash:1214-cloud NOPILOT_EFFO
 MODEL=deepseek-v4.1-flash:1214-cloud ./run-claude-code.sh mine.jsonl 1
 
 # OpenCode, with a model that needs no login
-MODEL=opencode/deepseek-v4.1-flash-free VARIANT=high ./run-opencode.sh mine.jsonl 1
+OPENCODE=/path/to/linux/opencode MODEL=opencode/deepseek-v4.1-flash-free VARIANT=high ./run-opencode.sh mine.jsonl 1
 ```
 
-Add task names at the end to run only those. **There is no sandbox.** The model runs commands as you, in `~/nobench-runs`. The tasks also have Dockerfiles and `task.toml` files in [Harbor](https://github.com/harbor-framework/harbor)'s layout.
+Add task names at the end to run only those. **There is no sandbox.** The model runs commands as you, in `~/nobench-runs`. For OpenCode, `hide.sh` empties the Windows drives, the home directory and `/tmp` for the model, so that it does not come across the fixes; the other two runners do not use it yet. The tasks also have Dockerfiles and `task.toml` files in [Harbor](https://github.com/harbor-framework/harbor)'s layout.
 
 ## What came out of it
 
@@ -65,20 +65,21 @@ The five style engine tasks, run the same evening before they were published:
 | The four with one bug each | 20 of 20 | 20 of 20 |
 | Time, those four | 13 min | 10 min |
 | `review-four-faults` | 0 of 5 | 0 of 5, two of them out of time |
+| Bugs fixed in it, per attempt | 0, 2, 1, 1, 1 | 0, 0, 2, 1, 1 |
+| Bugs fixed in it, all | 5 of 20 | 4 of 20 |
 | Time, that one | 50 min | 79 min |
-| Bugs fully fixed in it, per attempt | 0, 2, 1, 1, 1 | 0, 0, 2, 1, 1 |
 
 Told what is wrong, the model fixes it in about half a minute. Told only that something is wrong, it thinks for seven to sixteen minutes and fixes two of four at best.
 
 - **Claude Opus 5.5** got one try at each in Claude Code, through agents started from a session, not through a runner here. It passed the four, and fixed three of four in `review-four-faults`. One try says little, and it is not in `RESULTS.md`.
-- **The free DeepSeek V4.1 Flash in OpenCode** passed 19 of 19 on the four. Then the free quota ended, in the middle of the next attempt, so `review-four-faults` is not measured. OpenCode dates that model 2026-10-17, so it may not be the same version as `1214`.
+- **The free DeepSeek V4.1 Flash in OpenCode** passed 19 of 19 on the four. On `review-four-faults`, the next day, three attempts fixed nothing before the free quota ended in the fourth. One ran out of time. The other two spent a whole answer, 32,000 tokens, on thinking; that is the most this model may write there, and OpenCode then stopped without an error. So this is no fair comparison with the two above. OpenCode dates that model 2026-10-17, so it may not be the same version as `1214`.
 
 Everything else is in [RESULTS.md](RESULTS.md).
 
 ## How to read the results
 
 - **Most of the tasks are easy for a good model.** When both sides pass everything, a small difference between them does not show. These figures do not say that the harness is irrelevant on harder work.
-- **`review-four-faults` may ask too much.** No attempt, Opus included, found the swallowed section. Its name came from real style files, which are not here, so the model has to see that any unknown name would be swallowed. And the check must also fail when an engine reports failure but leaves a file, which the task text does not say; most DeepSeek attempts fixed only the plainer half. The count of bugs fixed says more than pass or fail.
+- **`review-four-faults` may ask too much.** No attempt, Opus included, found the swallowed section. Its name came from real style files, which are not here, so the model has to see that any unknown name would be swallowed. And the check must also fail when an engine reports failure but leaves a file, which the task text does not say; most DeepSeek attempts fixed only the plainer half. The count of bugs fixed says more than pass or fail, so since 2026-12-16 the test reports each bug as fixed, partly fixed or not, and `RESULTS.md` has a table of it.
 - **Times are by the wall clock, and the time limit is not.** In WSL on this machine the two differ: a limit of 900 s is recorded as about 967. It is the same for every harness.
 - **The rounds measured a harness while it was being built.** Two rounds differ in nopilot's version as well as the model. `tommy-*` files are nopilot under its first name.
 - **Round to round, weak models vary a lot.** Muse Glimmer 30B passed three to five of seven on the same graphics card.
@@ -86,6 +87,10 @@ Everything else is in [RESULTS.md](RESULTS.md).
 - **`...-hung`** is a round lost to a server that stopped answering. It is kept, and says nothing about the model.
 - **Most of the early rounds used older scripts** than the two here, with the same prompt and tests. The Copilot CLI and Codex runners are not included, nor the one used for OpenCode before 2026-12-15.
 - **The answers are public.** The fixes and their tests are here and in NoLlama's history, so a model may have seen them, and one with web access can look them up.
+
+## A round that was thrown away
+
+On 2026-12-16 the free model appeared to fix all four bugs in four attempts of five. It had started in the wrong directory, searched the disk and found the tests and the fixes. The round is not in `results/`; what went wrong is in [TODONT.md](TODONT.md). The transcripts of the DeepSeek and Ergo rounds of the day before were searched for the same thing, and none had opened them.
 
 ## When the test was wrong
 

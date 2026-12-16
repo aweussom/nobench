@@ -1,4 +1,5 @@
 """Hidden test. Self-contained: it builds its own style bytes and runs the tools as a user would."""
+import json
 import os
 import shutil
 import stat
@@ -247,5 +248,59 @@ class TestParityExitCode(unittest.TestCase):
                 self.assertNotEqual(code, 0, text)
 
 
+BUGS = {"TestSharps": "sharps", "TestMutedChord": "muted", "TestBreak": "break", "TestParityExitCode": "parity"}
+# These pass on the code before the fix, so passing them earns nothing and failing them means something broke.
+ALREADY_RIGHT = {"test_allowed_chord_still_moves_the_note", "test_no_chord_still_stops_the_note", "test_equal_output_is_success"}
+
+
+class Parts(unittest.TextTestResult):
+    """Keeps the outcome of every check, with each subtest as a check of its own.
+
+    Why: pass or fail gives 0 to an attempt that fixed three bugs of four, and to one that fixed none.
+    """
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.checks = {}
+
+    def note(self, test, name, passed):
+        """Record one check. In: the test case, the check's name, whether it passed. Out: nothing."""
+        self.checks.setdefault(type(test).__name__, {})[name] = passed
+
+    def addSuccess(self, test):
+        super().addSuccess(test)
+        if not any(name.startswith(test._testMethodName + " ") for name in self.checks.get(type(test).__name__, {})):
+            self.note(test, test._testMethodName, True)
+
+    def addFailure(self, test, err):
+        super().addFailure(test, err)
+        self.note(test, test._testMethodName, False)
+
+    def addError(self, test, err):
+        super().addError(test, err)
+        self.note(test, test._testMethodName, False)
+
+    def addSubTest(self, test, subtest, err):
+        super().addSubTest(test, subtest, err)
+        self.note(test, f"{test._testMethodName} {dict(subtest.params)}", err is None)
+
+    def summary(self):
+        """Say how far each bug got.
+
+        Why: the runners copy this into the result row. Out: dict with "fixed" (bugs where every check passes), "of",
+        one word per bug (fixed, partly = at least one check that failed before the fix now passes, no), and "broke"
+        (checks that passed before the fix and fail now).
+        """
+        out, broke = {}, []
+        for case, bug in BUGS.items():
+            checks = self.checks.get(case, {})
+            gained = [ok for name, ok in checks.items() if name not in ALREADY_RIGHT]
+            broke += [name for name, ok in checks.items() if name in ALREADY_RIGHT and not ok]
+            out[bug] = "fixed" if checks and all(checks.values()) else "partly" if any(gained) else "no"
+        return {"fixed": list(out.values()).count("fixed"), "of": len(BUGS), **out, "broke": broke}
+
+
 if __name__ == "__main__":
-    unittest.main()
+    result = unittest.main(testRunner=unittest.TextTestRunner(resultclass=Parts), exit=False).result
+    print("PARTS " + json.dumps(result.summary()))
+    sys.exit(not result.wasSuccessful())
